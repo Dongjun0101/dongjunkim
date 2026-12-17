@@ -89,7 +89,7 @@
       font-size: 3rem; color: var(--accent);
     }
 
-    img.avatar { font-size: 0; }  /* hide alt text if the photo is missing */
+    img.avatar { font-size: 0; object-position: center 30%; }  /* hide alt text if the photo is missing */
 
     .section-title {
       font-size: 1.45rem; font-weight: 400;
@@ -215,27 +215,32 @@
 
     <div class="block">
       <h2 class="section-title">Selected Publications</h2>
-      <!-- To add links under a paper, put them inside card-foot after the badge, e.g.
-           <a href="https://arxiv.org/abs/...">paper</a> <a href="https://github.com/...">code</a> -->
+      <!-- First-author papers. To add a link, put it inside card-foot after the badge:
+           <a href="URL">paper</a> -->
       <div class="card">
         <div class="card-title">Foundation-Preserving Optimization in Generalized Eigenspace</div>
         <div class="card-meta"><span class="me">Dongjun Kim</span>, A. Wynter, H. Chen, H. Kim, H. Vikalo</div>
-        <div class="card-foot"><span class="badge">EACL 2027 · Main track</span></div>
-      </div>
-      <div class="card">
-        <div class="card-title">CoreQ: Learning-Free Mismatch Correction and Successive Rounding for Quantization</div>
-        <div class="card-meta">S. Cha, H. Chen, <span class="me">Dongjun Kim</span>, H. Zhang, K. Chan, G. de Veciana, H. Vikalo</div>
-        <div class="card-foot"><span class="badge">NeurIPS 2026 · Spotlight</span></div>
-      </div>
-      <div class="card">
-        <div class="card-title">FedRot-LoRA: Federated Low-Rank Adaptation via Rotational Alignment</div>
-        <div class="card-meta">H. Zhang, <span class="me">Dongjun Kim</span>, S. Cha, H. Vikalo</div>
-        <div class="card-foot"><span class="badge">ICML 2026</span></div>
+        <div class="card-foot"><span class="badge">EACL 2027 · Main track</span><a href="https://drive.google.com/file/d/1dfehqRN2R69H-fgMkodoQVwEdY38jByZ/view?usp=sharing">paper</a></div>
       </div>
       <div class="card">
         <div class="card-title">QGPM: Quantized Gradient Projection for Memory-efficient Continual Learning</div>
         <div class="card-meta"><span class="me">Dongjun Kim</span>, S. Cha, J. Wang, H. Chen, H. Vikalo</div>
-        <div class="card-foot"><span class="badge">ICLR 2026</span></div>
+        <div class="card-foot"><span class="badge">ICLR 2026</span><a href="https://iclr.cc/virtual/2026/poster/10006648">paper</a></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Spectral Momentum Steering Mitigates Optimizer Mismatch of Muon Finetuning</div>
+        <div class="card-meta"><span class="me">Dongjun Kim</span>, S. Lee, H. Zhang, S. Kim, H. Vikalo</div>
+        <div class="card-foot"><span class="badge review">Under review</span><a href="https://drive.google.com/file/d/1GvD1TqNtc0Jk49VEQPnQPd_y0GHpM8yu/view?usp=sharing">paper</a></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Class-Incremental Learning with Zero-Shot Unlearning via Activation Disentanglement</div>
+        <div class="card-meta"><span class="me">Dongjun Kim</span>, H. Zhang, J. Wang, H. Vikalo</div>
+        <div class="card-foot"><span class="badge review">Under review</span><a href="https://drive.google.com/file/d/1ktZrYfH8jpdm2VVvYwcS47FETtCC8Evk/view?usp=sharing">paper</a></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Adaptive Maximum Power Transfer for Movable Device in Wireless Power Transfer System</div>
+        <div class="card-meta"><span class="me">Dongjun Kim</span>, B. Min</div>
+        <div class="card-foot"><span class="badge">arXiv 2023</span><a href="https://arxiv.org/abs/2309.01490">paper</a></div>
       </div>
       <p style="font-size:.88rem;margin-top:6px;"><a href="#publications" data-tab="publications">→ all publications</a></p>
     </div>
@@ -248,34 +253,34 @@
     <div class="card">
       <div class="card-title">Foundation-Preserving Optimization in Generalized Eigenspace</div>
       <div class="card-meta"><span class="me">Dongjun Kim</span>, A. Wynter, H. Chen, H. Kim, H. Vikalo</div>
-      <div class="card-foot"><span class="badge">EACL 2027 · Main track</span></div>
+      <div class="card-foot"><span class="badge">EACL 2027 · Main track</span><a href="https://drive.google.com/file/d/1dfehqRN2R69H-fgMkodoQVwEdY38jByZ/view?usp=sharing">paper</a></div>
     </div>
     <div class="year">2026</div>
     <div class="card">
       <div class="card-title">CoreQ: Learning-Free Mismatch Correction and Successive Rounding for Quantization</div>
       <div class="card-meta">S. Cha, H. Chen, <span class="me">Dongjun Kim</span>, H. Zhang, K. Chan, G. de Veciana, H. Vikalo</div>
-      <div class="card-foot"><span class="badge">NeurIPS 2026 · Spotlight</span></div>
+      <div class="card-foot"><span class="badge">NeurIPS 2026 · Spotlight</span><a href="https://arxiv.org/abs/2602.05902">paper</a></div>
     </div>
     <div class="card">
       <div class="card-title">FedRot-LoRA: Federated Low-Rank Adaptation via Rotational Alignment</div>
       <div class="card-meta">H. Zhang, <span class="me">Dongjun Kim</span>, S. Cha, H. Vikalo</div>
-      <div class="card-foot"><span class="badge">ICML 2026</span></div>
+      <div class="card-foot"><span class="badge">ICML 2026</span><a href="https://arxiv.org/abs/2602.23638">paper</a></div>
     </div>
     <div class="card">
       <div class="card-title">QGPM: Quantized Gradient Projection for Memory-efficient Continual Learning</div>
       <div class="card-meta"><span class="me">Dongjun Kim</span>, S. Cha, J. Wang, H. Chen, H. Vikalo</div>
-      <div class="card-foot"><span class="badge">ICLR 2026</span></div>
+      <div class="card-foot"><span class="badge">ICLR 2026</span><a href="https://iclr.cc/virtual/2026/poster/10006648">paper</a></div>
     </div>
     <div class="year">Under Review</div>
     <div class="card">
       <div class="card-title">Spectral Momentum Steering Mitigates Optimizer Mismatch of Muon Finetuning</div>
       <div class="card-meta"><span class="me">Dongjun Kim</span>, S. Lee, H. Zhang, S. Kim, H. Vikalo</div>
-      <div class="card-foot"><span class="badge review">Under review</span></div>
+      <div class="card-foot"><span class="badge review">Under review</span><a href="https://drive.google.com/file/d/1GvD1TqNtc0Jk49VEQPnQPd_y0GHpM8yu/view?usp=sharing">paper</a></div>
     </div>
     <div class="card">
       <div class="card-title">Class-Incremental Learning with Zero-Shot Unlearning via Activation Disentanglement</div>
       <div class="card-meta"><span class="me">Dongjun Kim</span>, H. Zhang, J. Wang, H. Vikalo</div>
-      <div class="card-foot"><span class="badge review">Under review</span></div>
+      <div class="card-foot"><span class="badge review">Under review</span><a href="https://drive.google.com/file/d/1ktZrYfH8jpdm2VVvYwcS47FETtCC8Evk/view?usp=sharing">paper</a></div>
     </div>
     <div class="card">
       <div class="card-title">JOVE: Joint Execution and Verification for Resource-Aware LLM Task Graphs</div>
@@ -296,12 +301,12 @@
     <div class="card">
       <div class="card-title">ImpacTile: Tile-level Localization for the Visually Impaired using Structural Uniqueness</div>
       <div class="card-meta">C. Kim, S. Wang, <span class="me">Dongjun Kim</span>, S. Pan, J. Han</div>
-      <div class="card-foot"><span class="badge">ACM HotMobile 2023</span></div>
+      <div class="card-foot"><span class="badge">ACM HotMobile 2023</span><a href="https://dl.acm.org/doi/10.1145/3638550.3641139">paper</a></div>
     </div>
     <div class="card">
       <div class="card-title">Adaptive Maximum Power Transfer for Movable Device in Wireless Power Transfer System</div>
       <div class="card-meta"><span class="me">Dongjun Kim</span>, B. Min</div>
-      <div class="card-foot"><span class="badge">arXiv 2023</span></div>
+      <div class="card-foot"><span class="badge">arXiv 2023</span><a href="https://arxiv.org/abs/2309.01490">paper</a></div>
     </div>
   </section>
 
