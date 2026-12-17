@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello, world: why I started writing · Dongjun Kim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <style>
+    /* Shared styles for the homepage and blog posts */
+    :root {
+      --bg: #f4f2ee;
+      --bg-card: #fcfbf9;
+      --text: #2b2622;
+      --muted: #6f655d;
+      --accent: #bf5700;          /* UT burnt orange */
+      --accent-hover: #d96a10;
+      --border: rgba(43, 38, 34, 0.09);
+      --shadow: 0 12px 32px rgba(43, 38, 34, 0.07);
+      --badge-bg: rgba(191, 87, 0, 0.09);
+      --badge-text: #9a4600;
+      --code-bg: rgba(43, 38, 34, 0.05);
+    }
+    body[data-theme="dark"] {
+      --bg: #17181b;
+      --bg-card: #212226;
+      --text: #ecebe8;
+      --muted: #a9a59f;
+      --accent: #ffa95e;
+      --accent-hover: #ffc48f;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      --badge-bg: rgba(255, 169, 94, 0.12);
+      --badge-text: #ffc48f;
+      --code-bg: rgba(255, 255, 255, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'PT Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color .3s, color .3s;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--accent-hover); }
+    strong, b { font-weight: 700; }
+
+    /* ---------- Nav ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 28px;
+    }
+    .brand { color: var(--text); }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { font-size: 15px; color: var(--text); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .theme-toggle { background: none; border: none; font-size: 18px; cursor: pointer; line-height: 1; }
+
+    /* ---------- Layout ---------- */
+    .container { max-width: 900px; margin: 40px auto 80px; padding: 0 20px; }
+    section.tab { display: none; animation: fade .35s ease; }
+    section.tab.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .hero {
+      display: flex; gap: 34px; align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 36px; margin-bottom: 48px;
+    }
+    .hero h1 { font-size: 2rem; margin-bottom: 4px; font-weight: 400; }
+    .hero .role { color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+    .hero p { margin-bottom: 14px; font-size: .93rem; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .9rem; margin-top: 6px; }
+    .avatar {
+      flex-shrink: 0; width: 180px; height: 180px; border-radius: 50%;
+      border: 2px solid rgba(191, 87, 0, .25);
+      object-fit: cover; background: var(--badge-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 1.45rem; font-weight: 400;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin: 0 0 22px;
+    }
+    .block { margin-bottom: 48px; }
+    .year { color: var(--muted); font-size: 1rem; margin: 28px 0 12px; }
+
+    /* ---------- Cards ---------- */
+    .card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 20px; margin-bottom: 14px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .card-title { font-size: 1rem; line-height: 1.45; margin-bottom: 6px; color: var(--text); display: block; }
+    a.card-title:hover { color: var(--accent); }
+    .card-meta { font-size: .83rem; color: var(--muted); line-height: 1.5; }
+    .card-meta .me { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; font-size: .82rem; }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg); color: var(--badge-text);
+      padding: 1px 9px; border-radius: 999px; font-size: .78rem;
+    }
+    .card > .badge { margin-bottom: 8px; }
+    .badge.review { background: transparent; border: 1px dashed var(--border); color: var(--muted); }
+
+    /* News */
+    .news { list-style: none; }
+    .news li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 7px 0; font-size: .9rem; }
+    .news .date { color: var(--muted); font-size: .83rem; padding-top: 1px; }
+
+    footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 20px 40px; }
+
+    /* ---------- Blog post pages ---------- */
+    .post { max-width: 760px; }
+    .post .back { font-size: .88rem; display: inline-block; margin-bottom: 26px; }
+    .post h1 { font-size: 1.8rem; font-weight: 400; line-height: 1.3; margin-bottom: 10px; }
+    .post .post-meta { color: var(--muted); font-size: .85rem; margin-bottom: 34px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .post h2 { font-size: 1.2rem; font-weight: 400; margin: 34px 0 12px; color: var(--accent); }
+    .post p, .post li { font-size: .95rem; margin-bottom: 14px; }
+    .post ul, .post ol { padding-left: 22px; margin-bottom: 14px; }
+    .post li { margin-bottom: 6px; }
+    .post blockquote { border-left: 3px solid var(--accent); padding: 4px 16px; color: var(--muted); margin: 0 0 16px; }
+    .post code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: .88em; }
+    .post pre { background: var(--code-bg); padding: 14px 16px; border-radius: 10px; overflow-x: auto; margin-bottom: 16px; }
+    .post pre code { background: none; padding: 0; }
+    .post figure { margin: 22px 0; text-align: center; }
+    .post figure img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+    .post figcaption { color: var(--muted); font-size: .8rem; margin-top: 8px; }
+
+    @media (max-width: 680px) {
+      nav { padding: 12px 16px; }
+      .brand { display: none; }
+      .nav-links { gap: 14px; width: 100%; justify-content: space-between; }
+      .hero { flex-direction: column-reverse; padding: 26px; align-items: flex-start; }
+      .avatar { width: 130px; height: 130px; font-size: 2.2rem; }
+      .news li { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+  <!-- Math support: write $x^2$ inline or $$\nabla f(x)$$ on its own line. Delete these 2 lines if a post has no math. -->
+  <script>window.MathJax = { tex: { inlineMath: [['$', '$']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="../../">dongjun kim</a>
+  <div class="nav-links">
+    <a href="../../#main">main</a>
+    <a href="../../#publications">publications</a>
+    <a href="../../#blog" class="active">blog</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</nav>
+
+<div class="container post">
+  <a class="back" href="../../#blog">← all posts</a>
+
+  <h1>Hello, world: why I started writing</h1>
+  <div class="post-meta">Dec 2026 · Dongjun Kim</div>
+
+  <!-- ============ Write your post below. Replace everything in this block. ============ -->
+
+  <p>
+    This is a starter post. Replace this text with your own writing. Short write-ups
+    alongside papers, like the intuition behind a method or what didn't work,
+    are often what people read first.
+  </p>
+
+  <h2>Formatting you can use</h2>
+  <p>Paragraphs, <strong>bold</strong>, <em>italics</em>, <a href="https://example.com">links</a>, and <code>inline code</code>.</p>
+  <ul>
+    <li>Bullet lists</li>
+    <li>Math, inline like $\|W - W_0\|_F$ or on its own line:</li>
+  </ul>
+  $$\min_{\theta}\; \mathcal{L}_{\text{new}}(\theta) \quad \text{s.t.} \quad \mathcal{L}_{\text{old}}(\theta) \le \mathcal{L}_{\text{old}}(\theta_0) + \epsilon$$
+
+  <blockquote>Quotes or key takeaways go in a block like this.</blockquote>
+
+  <pre><code>import torch
+x = torch.randn(4, 4)  # code blocks keep their formatting</code></pre>
+
+  <!-- Images: put the file next to this page, then:
+  <figure>
+    <img src="figure1.png" alt="Description">
+    <figcaption>Figure 1. Caption text.</figcaption>
+  </figure>
+  -->
+
+  <h2>Adding a new post</h2>
+  <ol>
+    <li>Copy the folder <code>blog/hello-world/</code> to <code>blog/your-post-name/</code>.</li>
+    <li>Edit the title, date and text in its <code>index.html</code>.</li>
+    <li>In the main <code>index.html</code>, copy a card in the Blog section and change its title, link, date and summary.</li>
+  </ol>
+
+  <!-- ============ End of post ============ -->
+</div>
+
+<footer>© <span id="yr"></span> Dongjun Kim · Austin, TX</footer>
+<script>
+/* Dark-mode toggle shared by every page (remembers the visitor's choice) */
+(function () {
+  const btn = document.getElementById("themeToggle");
+  function setTheme(t) {
+    document.body.dataset.theme = t;
+    if (btn) btn.textContent = t === "dark" ? "☀️" : "🌙";
+    localStorage.setItem("theme", t);
+  }
+  setTheme(localStorage.getItem("theme") ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  if (btn) btn.addEventListener("click", () =>
+    setTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
+  const yr = document.getElementById("yr");
+  if (yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

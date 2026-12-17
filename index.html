@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dongjun Kim</title>
+  <meta name="description" content="Dongjun Kim — Ph.D. student in ECE at UT Austin working on continual learning, representation forgetting and optimization for foundation models.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <style>
+    /* Shared styles for the homepage and blog posts */
+    :root {
+      --bg: #f4f2ee;
+      --bg-card: #fcfbf9;
+      --text: #2b2622;
+      --muted: #6f655d;
+      --accent: #bf5700;          /* UT burnt orange */
+      --accent-hover: #d96a10;
+      --border: rgba(43, 38, 34, 0.09);
+      --shadow: 0 12px 32px rgba(43, 38, 34, 0.07);
+      --badge-bg: rgba(191, 87, 0, 0.09);
+      --badge-text: #9a4600;
+      --code-bg: rgba(43, 38, 34, 0.05);
+    }
+    body[data-theme="dark"] {
+      --bg: #17181b;
+      --bg-card: #212226;
+      --text: #ecebe8;
+      --muted: #a9a59f;
+      --accent: #ffa95e;
+      --accent-hover: #ffc48f;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      --badge-bg: rgba(255, 169, 94, 0.12);
+      --badge-text: #ffc48f;
+      --code-bg: rgba(255, 255, 255, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'PT Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color .3s, color .3s;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--accent-hover); }
+    strong, b { font-weight: 700; }
+
+    /* ---------- Nav ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 28px;
+    }
+    .brand { color: var(--text); }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { font-size: 15px; color: var(--text); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .theme-toggle { background: none; border: none; font-size: 18px; cursor: pointer; line-height: 1; }
+
+    /* ---------- Layout ---------- */
+    .container { max-width: 900px; margin: 40px auto 80px; padding: 0 20px; }
+    section.tab { display: none; animation: fade .35s ease; }
+    section.tab.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .hero {
+      display: flex; gap: 34px; align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 36px; margin-bottom: 48px;
+    }
+    .hero h1 { font-size: 2rem; margin-bottom: 4px; font-weight: 400; }
+    .hero .role { color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+    .hero p { margin-bottom: 14px; font-size: .93rem; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .9rem; margin-top: 6px; }
+    .avatar {
+      flex-shrink: 0; width: 180px; height: 180px; border-radius: 50%;
+      border: 2px solid rgba(191, 87, 0, .25);
+      object-fit: cover; background: var(--badge-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; color: var(--accent);
+    }
+
+    img.avatar { font-size: 0; }  /* hide alt text if the photo is missing */
+
+    .section-title {
+      font-size: 1.45rem; font-weight: 400;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin: 0 0 22px;
+    }
+    .block { margin-bottom: 48px; }
+    .year { color: var(--muted); font-size: 1rem; margin: 28px 0 12px; }
+
+    /* ---------- Cards ---------- */
+    .card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 20px; margin-bottom: 14px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .card-title { font-size: 1rem; line-height: 1.45; margin-bottom: 6px; color: var(--text); display: block; }
+    a.card-title:hover { color: var(--accent); }
+    .card-meta { font-size: .83rem; color: var(--muted); line-height: 1.5; }
+    .card-meta .me { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; font-size: .82rem; }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg); color: var(--badge-text);
+      padding: 1px 9px; border-radius: 999px; font-size: .78rem;
+    }
+    .card > .badge { margin-bottom: 8px; }
+    .badge.review { background: transparent; border: 1px dashed var(--border); color: var(--muted); }
+
+    /* News */
+    .news { list-style: none; }
+    .news li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 7px 0; font-size: .9rem; }
+    .news .date { color: var(--muted); font-size: .83rem; padding-top: 1px; }
+
+    footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 20px 40px; }
+
+    /* ---------- Blog post pages ---------- */
+    .post { max-width: 760px; }
+    .post .back { font-size: .88rem; display: inline-block; margin-bottom: 26px; }
+    .post h1 { font-size: 1.8rem; font-weight: 400; line-height: 1.3; margin-bottom: 10px; }
+    .post .post-meta { color: var(--muted); font-size: .85rem; margin-bottom: 34px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .post h2 { font-size: 1.2rem; font-weight: 400; margin: 34px 0 12px; color: var(--accent); }
+    .post p, .post li { font-size: .95rem; margin-bottom: 14px; }
+    .post ul, .post ol { padding-left: 22px; margin-bottom: 14px; }
+    .post li { margin-bottom: 6px; }
+    .post blockquote { border-left: 3px solid var(--accent); padding: 4px 16px; color: var(--muted); margin: 0 0 16px; }
+    .post code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: .88em; }
+    .post pre { background: var(--code-bg); padding: 14px 16px; border-radius: 10px; overflow-x: auto; margin-bottom: 16px; }
+    .post pre code { background: none; padding: 0; }
+    .post figure { margin: 22px 0; text-align: center; }
+    .post figure img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+    .post figcaption { color: var(--muted); font-size: .8rem; margin-top: 8px; }
+
+    @media (max-width: 680px) {
+      nav { padding: 12px 16px; }
+      .brand { display: none; }
+      .nav-links { gap: 14px; width: 100%; justify-content: space-between; }
+      .hero { flex-direction: column-reverse; padding: 26px; align-items: flex-start; }
+      .avatar { width: 130px; height: 130px; font-size: 2.2rem; }
+      .news li { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#main" data-tab="main">dongjun kim</a>
+  <div class="nav-links">
+    <a href="#main" data-tab="main">main</a>
+    <a href="#publications" data-tab="publications">publications</a>
+    <a href="#blog" data-tab="blog">blog</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- ===================== MAIN ===================== -->
+  <section class="tab active" id="tab-main">
+    <div class="hero">
+      <div>
+        <h1>Dongjun Kim</h1>
+        <div class="role">Ph.D. Student · ECE · UT Austin</div>
+        <p>
+          Hello! I am a Ph.D. student in Electrical and Computer Engineering at
+          <a href="https://www.utexas.edu/">The University of Texas at Austin</a>,
+          advised by <a href="https://www.ece.utexas.edu/people/faculty/haris-vikalo">Prof. Haris Vikalo</a>
+          in the <a href="https://wncg.org/">WNCG</a> group. Before that, I received my B.S. in Electrical
+          and Electronic Engineering from <a href="https://www.yonsei.ac.kr/en_sc/">Yonsei University</a>.
+        </p>
+        <p>
+          I work at the intersection of <strong>optimization</strong> and <strong>representation learning</strong>
+          for general intelligence systems: how models remember, reason, and forget.
+          Recent topics include continual learning, catastrophic forgetting in foundation-model fine-tuning,
+          optimizer design (e.g., Muon), quantization, and federated / distributed training.
+        </p>
+        <p>I am always happy to chat about research, so feel free to reach out!</p>
+        <div class="hero-links">
+          <a href="mailto:dongjungim20@utexas.edu">Email</a>
+          <a href="https://github.com/Dongjun0101">GitHub</a>
+          <!-- Add more links here, e.g.
+          <a href="https://scholar.google.com/citations?user=YOUR_ID">Scholar</a>
+          <a href="https://www.linkedin.com/in/YOUR_NAME">LinkedIn</a> -->
+        </div>
+      </div>
+      <!-- Put your photo at images/profile.jpg; initials show until then -->
+      <img class="avatar" src="images/profile.jpg" alt="Dongjun Kim"
+           onerror="this.outerHTML='<div class=&quot;avatar&quot;>DK</div>'">
+    </div>
+
+    <div class="block">
+      <h2 class="section-title">News</h2>
+      <ul class="news">
+        <li><span class="date">2026</span><span>Paper on foundation-preserving optimization accepted to <strong>EACL 2027</strong> (main track).</span></li>
+        <li><span class="date">2026</span><span><strong>CoreQ</strong> accepted to <strong>NeurIPS 2026</strong> as a <strong>Spotlight</strong>.</span></li>
+        <li><span class="date">May 2026</span><span>Joined <strong>Toyota InfoTech Lab</strong> (Mountain View) as a Research Scientist Intern.</span></li>
+        <li><span class="date">2026</span><span><strong>FedRot-LoRA</strong> accepted to <strong>ICML 2026</strong>.</span></li>
+        <li><span class="date">2026</span><span><strong>QGPM</strong> accepted to <strong>ICLR 2026</strong>.</span></li>
+        <li><span class="date">Aug 2024</span><span>Started my Ph.D. at UT Austin with the Graduate School Fellowship.</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2 class="section-title">Selected Publications</h2>
+      <!-- To add links under a paper, put them inside card-foot after the badge, e.g.
+           <a href="https://arxiv.org/abs/...">paper</a> <a href="https://github.com/...">code</a> -->
+      <div class="card">
+        <div class="card-title">Foundation-Preserving Optimization in Generalized Eigenspace</div>
+        <div class="card-meta"><span class="me">Dongjun Kim</span>, A. Wynter, H. Chen, H. Kim, H. Vikalo</div>
+        <div class="card-foot"><span class="badge">EACL 2027 · Main track</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">CoreQ: Learning-Free Mismatch Correction and Successive Rounding for Quantization</div>
+        <div class="card-meta">S. Cha, H. Chen, <span class="me">Dongjun Kim</span>, H. Zhang, K. Chan, G. de Veciana, H. Vikalo</div>
+        <div class="card-foot"><span class="badge">NeurIPS 2026 · Spotlight</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">FedRot-LoRA: Federated Low-Rank Adaptation via Rotational Alignment</div>
+        <div class="card-meta">H. Zhang, <span class="me">Dongjun Kim</span>, S. Cha, H. Vikalo</div>
+        <div class="card-foot"><span class="badge">ICML 2026</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">QGPM: Quantized Gradient Projection for Memory-efficient Continual Learning</div>
+        <div class="card-meta"><span class="me">Dongjun Kim</span>, S. Cha, J. Wang, H. Chen, H. Vikalo</div>
+        <div class="card-foot"><span class="badge">ICLR 2026</span></div>
+      </div>
+      <p style="font-size:.88rem;margin-top:6px;"><a href="#publications" data-tab="publications">→ all publications</a></p>
+    </div>
+  </section>
+
+  <!-- ===================== PUBLICATIONS ===================== -->
+  <section class="tab" id="tab-publications">
+    <h2 class="section-title">Publications</h2>
+    <div class="year">2027</div>
+    <div class="card">
+      <div class="card-title">Foundation-Preserving Optimization in Generalized Eigenspace</div>
+      <div class="card-meta"><span class="me">Dongjun Kim</span>, A. Wynter, H. Chen, H. Kim, H. Vikalo</div>
+      <div class="card-foot"><span class="badge">EACL 2027 · Main track</span></div>
+    </div>
+    <div class="year">2026</div>
+    <div class="card">
+      <div class="card-title">CoreQ: Learning-Free Mismatch Correction and Successive Rounding for Quantization</div>
+      <div class="card-meta">S. Cha, H. Chen, <span class="me">Dongjun Kim</span>, H. Zhang, K. Chan, G. de Veciana, H. Vikalo</div>
+      <div class="card-foot"><span class="badge">NeurIPS 2026 · Spotlight</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">FedRot-LoRA: Federated Low-Rank Adaptation via Rotational Alignment</div>
+      <div class="card-meta">H. Zhang, <span class="me">Dongjun Kim</span>, S. Cha, H. Vikalo</div>
+      <div class="card-foot"><span class="badge">ICML 2026</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">QGPM: Quantized Gradient Projection for Memory-efficient Continual Learning</div>
+      <div class="card-meta"><span class="me">Dongjun Kim</span>, S. Cha, J. Wang, H. Chen, H. Vikalo</div>
+      <div class="card-foot"><span class="badge">ICLR 2026</span></div>
+    </div>
+    <div class="year">Under Review</div>
+    <div class="card">
+      <div class="card-title">Spectral Momentum Steering Mitigates Optimizer Mismatch of Muon Finetuning</div>
+      <div class="card-meta"><span class="me">Dongjun Kim</span>, S. Lee, H. Zhang, S. Kim, H. Vikalo</div>
+      <div class="card-foot"><span class="badge review">Under review</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Class-Incremental Learning with Zero-Shot Unlearning via Activation Disentanglement</div>
+      <div class="card-meta"><span class="me">Dongjun Kim</span>, H. Zhang, J. Wang, H. Vikalo</div>
+      <div class="card-foot"><span class="badge review">Under review</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">JOVE: Joint Execution and Verification for Resource-Aware LLM Task Graphs</div>
+      <div class="card-meta">H. Zhang, <span class="me">Dongjun Kim</span>, S. Cha, K. Chan, A. Swami, G. de Veciana, H. Vikalo</div>
+      <div class="card-foot"><span class="badge review">Under review</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Self-Supervised Learning of Epistatic Mutation Effects in Structure-based Models</div>
+      <div class="card-meta">S. Kim, J. Zhang, Z. Cohen, <span class="me">Dongjun Kim</span>, A. Klivans, D. Diaz</div>
+      <div class="card-foot"><span class="badge review">Under review</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Noise-conditioned Q-Adjoint Anchoring</div>
+      <div class="card-meta">S. Lee, D. Lee, <span class="me">Dongjun Kim</span>, K. Pingali</div>
+      <div class="card-foot"><span class="badge review">Under review</span></div>
+    </div>
+    <div class="year">2023</div>
+    <div class="card">
+      <div class="card-title">ImpacTile: Tile-level Localization for the Visually Impaired using Structural Uniqueness</div>
+      <div class="card-meta">C. Kim, S. Wang, <span class="me">Dongjun Kim</span>, S. Pan, J. Han</div>
+      <div class="card-foot"><span class="badge">ACM HotMobile 2023</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Adaptive Maximum Power Transfer for Movable Device in Wireless Power Transfer System</div>
+      <div class="card-meta"><span class="me">Dongjun Kim</span>, B. Min</div>
+      <div class="card-foot"><span class="badge">arXiv 2023</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== BLOG ===================== -->
+  <section class="tab" id="tab-blog">
+    <h2 class="section-title">Blog</h2>
+    <!-- One card per post, newest first. Each post lives in blog/<name>/index.html -->
+    <div class="card">
+      <span class="badge">Blog</span>
+      <a class="card-title" href="blog/hello-world/">Hello, world: why I started writing</a>
+      <div class="card-meta">Dec 2026 • A short note on what this blog is for, and a template for future posts.</div>
+    </div>
+  </section>
+</div>
+
+<footer>© <span id="yr"></span> Dongjun Kim · Austin, TX</footer>
+
+<script>
+  /* ---------- Tabs (hash-based, so links and the back button work) ---------- */
+  const tabs = ["main", "publications", "blog"];
+  function show(tab) {
+    if (!tabs.includes(tab)) tab = "main";
+    document.querySelectorAll("section.tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + tab));
+    document.querySelectorAll(".nav-links a").forEach(a => a.classList.toggle("active", a.dataset.tab === tab));
+    setTimeout(() => window.scrollTo(0, 0), 0);
+  }
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+
+  /* Dark-mode toggle shared by every page (remembers the visitor's choice) */
+  (function () {
+    const btn = document.getElementById("themeToggle");
+    function setTheme(t) {
+      document.body.dataset.theme = t;
+      if (btn) btn.textContent = t === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("theme", t);
+    }
+    setTheme(localStorage.getItem("theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    if (btn) btn.addEventListener("click", () =>
+      setTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
+    const yr = document.getElementById("yr");
+    if (yr) yr.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
