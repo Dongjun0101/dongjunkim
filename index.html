@@ -195,9 +195,8 @@
           <a href="https://www.linkedin.com/in/dongjun-kim-62a212259/">LinkedIn</a>
         </div>
       </div>
-      <!-- Put your photo at images/profile.jpg; initials show until then -->
-      <img class="avatar" src="images/profile.jpg" alt="Dongjun Kim"
-           onerror="this.outerHTML='<div class=&quot;avatar&quot;>DK</div>'">
+      <!-- Profile photo: replace images/profile.jpg to change it -->
+      <img class="avatar" src="images/profile.jpg" alt="Dongjun Kim">
     </div>
 
     <div class="block">
@@ -310,5 +309,7 @@
     if (yr) yr.textContent = new Date().getFullYear();
   })();
 </script>
+<!-- Edit mode: add ?edit to this page's address to edit it in the browser -->
+<script>if (/[?&]edit\b/.test(location.search)) { const s = document.createElement("script"); s.src = "edit.js"; document.body.appendChild(s); }</script>
 </body>
 </html>

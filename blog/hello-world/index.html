@@ -150,7 +150,7 @@
     }
   </style>
   <!-- Math support: write $x^2$ inline or $$\nabla f(x)$$ on its own line. Delete these 2 lines if a post has no math. -->
-  <script>window.MathJax = { tex: { inlineMath: [['$', '$']] } };</script>
+  <script>window.MathJax = { tex: { inlineMath: [['$', '$']] }, startup: { typeset: !/[?&]edit\b/.test(location.search) } };</script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
@@ -171,7 +171,8 @@
   <h1>Hello, world: why I started writing</h1>
   <div class="post-meta">Dec 2026 · Dongjun Kim</div>
 
-  <!-- ============ Write your post below. Replace everything in this block. ============ -->
+  <article class="post-body">
+  <!-- ============ Post text (easiest to edit with ?edit at the end of the address) ============ -->
 
   <p>
     This is a starter post. Replace this text with your own writing. Short write-ups
@@ -201,12 +202,12 @@ x = torch.randn(4, 4)  # code blocks keep their formatting</code></pre>
 
   <h2>Adding a new post</h2>
   <ol>
-    <li>Copy the folder <code>blog/hello-world/</code> to <code>blog/your-post-name/</code>.</li>
-    <li>Edit the title, date and text in its <code>index.html</code>.</li>
-    <li>In the main <code>index.html</code>, copy a card in the Blog section and change its title, link, date and summary.</li>
+    <li>Open this page with <code>?edit</code> at the end of its address.</li>
+    <li>Change the title, date and text, then click <b>Save as new post</b> and follow the steps.</li>
+    <li>On the main page (also with <code>?edit</code>), duplicate a blog card and point it to the new post.</li>
   </ol>
 
-  <!-- ============ End of post ============ -->
+  </article>
 </div>
 
 <footer>© <span id="yr"></span> Dongjun Kim · Austin, TX</footer>
@@ -227,5 +228,7 @@ x = torch.randn(4, 4)  # code blocks keep their formatting</code></pre>
   if (yr) yr.textContent = new Date().getFullYear();
 })();
 </script>
+<!-- Edit mode: add ?edit to this page's address to edit it in the browser -->
+<script>if (/[?&]edit\b/.test(location.search)) { const s = document.createElement("script"); s.src = "../../edit.js"; document.body.appendChild(s); }</script>
 </body>
 </html>
