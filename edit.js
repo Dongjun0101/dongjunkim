@@ -1,12 +1,15 @@
 /* ==========================================================================
    Edit mode — click-to-edit for this website.
    Open any page with ?edit at the end of its address, e.g.
-     https://dongjun0101.github.io/dongjunkim/?edit
+     https://<your-site>/?edit
    Visitors never load this file; pages only fetch it when ?edit is present.
    ========================================================================== */
-(async function () {
-  const REPO = "Dongjun0101/dongjunkim";   // GitHub owner/repository
-  const BASE = "/dongjunkim/";              // path the site is served under
+(async function (scriptUrl) {
+  // Work out the site's root and GitHub repository from where edit.js was loaded, so this keeps
+  // working if the account or repository is renamed (e.g. dongjunkim.github.io).
+  const BASE = new URL(".", scriptUrl).pathname;            // "/dongjunkim/" or "/"
+  const owner = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "Dongjun0101";
+  const REPO = BASE === "/" ? `${owner}/${owner}.github.io` : `${owner}${BASE.replace(/\/$/, "")}`;
   const BRANCH = "main";
 
   const isPost = !!document.querySelector(".container.post");
@@ -400,4 +403,4 @@
     info.querySelector('[data-p="close"]').onclick = () => { panelOpen = false; setInfo(HINT); };
     dirty = false;
   }
-})();
+})(document.currentScript.src);
